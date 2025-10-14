@@ -61,21 +61,61 @@
   50% { transform: scale(1.05); }
 }
 
-.auth-logo h1 {
-  color: #ffffff;
-  font-size: 2.2rem;
-  font-weight: 700;
-  margin: 0 0 10px 0;
-  background: linear-gradient(135deg, #64b5f6, #42a5f5, #2196f3);
+.auth-logo {
+  padding: 20px;
+  background: linear-gradient(135deg, rgba(100, 181, 246, 0.1), rgba(66, 165, 245, 0.1));
+  border-radius: 15px;
+  border: 2px solid rgba(100, 181, 246, 0.3);
+  box-shadow: 0 8px 32px rgba(100, 181, 246, 0.2);
+  margin-bottom: 20px;
+}
+
+.team-logo {
+  height: 80px;
+  width: 80px;
+  margin: 0 auto 1rem auto;
+  border-radius: 50%;
+  border: 3px solid #64b5f6;
+  box-shadow: 0 0 20px rgba(100, 181, 246, 0.5);
+  transition: all 0.3s ease;
+  object-fit: cover;
+  display: block;
+}
+
+.team-logo:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 30px rgba(100, 181, 246, 0.8);
+}
+
+.team-name {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin: 0 0 0.5rem 0;
+  background: linear-gradient(135deg, #64b5f6, #42a5f5, #2196f3, #1976d2);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  text-shadow: 0 0 30px rgba(100, 181, 246, 0.5);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-align: center;
 }
 
-.auth-logo p {
-  color: rgba(255, 255, 255, 0.7);
-  font-size: 1.1rem;
+.portal-title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem 0;
+  color: #ffffff;
+  opacity: 0.9;
+  text-align: center;
+}
+
+.portal-subtitle {
+  font-size: 1rem;
   margin: 0;
+  color: rgba(255, 255, 255, 0.7);
+  font-style: italic;
+  text-align: center;
 }
 
 .auth-form {
@@ -245,7 +285,16 @@
     grid-template-columns: 1fr;
   }
   
-  .auth-logo h1 {
-    font-size: 1.8rem;
+  .team-name {
+    font-size: 2rem;
+  }
+  
+  .portal-title {
+    font-size: 1.2rem;
+  }
+  
+  .team-logo {
+    height: 60px;
+    width: 60px;
   }
 }

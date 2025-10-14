@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import './Auth.css';
-
+import logo from '../../logo.png';
 const LoginPage = ({ onLogin }) => {
   const [formData, setFormData] = useState({
     email: '',
@@ -47,9 +47,10 @@ const LoginPage = ({ onLogin }) => {
       <div className="auth-card">
         <div className="auth-header">
           <div className="auth-logo">
-            <div className="logo-icon">🛡️</div>
-            <h1>Cybercrime Intelligence Portal</h1>
-            <p>Secure Access for Authorized Personnel</p>
+            <img src={logo} alt="SafeYatra Team Logo" className="team-logo" />
+            <h1 className="team-name">SafeYatra</h1>
+            <h2 className="portal-title">Cybercrime Intelligence Portal</h2>
+            <p className="portal-subtitle">Secure Access for Authorized Personnel</p>
           </div>
         </div>
 
@@ -110,8 +111,8 @@ const LoginPage = ({ onLogin }) => {
         </form>
 
         <div className="auth-footer">
-          <p>🔒 Secure Government Portal | Authorized Access Only</p>
-          <p>For technical support, contact: support@cybercrime.gov.in</p>
+          <p>🔒 SafeYatra | Secure Government Portal | Authorized Access Only</p>
+          <p>For technical support, contact: support@safeyatra.gov.in</p>
         </div>
       </div>
     </div>

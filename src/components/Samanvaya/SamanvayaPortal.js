@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { 
-  LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, 
-  BarChart, Bar, PieChart, Pie, Cell, AreaChart, Area, CartesianGrid, Legend
+  XAxis, YAxis, Tooltip, ResponsiveContainer, 
+  PieChart, Pie, Cell, AreaChart, Area, CartesianGrid, Legend
 } from 'recharts';
 import './SamanvayaPortal.css';
 

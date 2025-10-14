@@ -8,6 +8,12 @@ import {
 import MLPredictionEngine from '../ML/MLPredictionEngine';
 import BankingOperations from '../Banking/BankingOperations';
 import SamanvayaPortal from '../Samanvaya/SamanvayaPortal';
+import CoordinationCenter from '../Coordination/CoordinationCenter';
+import IntelligenceReports from '../Reports/IntelligenceReports';
+import FraudReportingSystem from '../FraudReporting/FraudReportingSystem';
+import AccountManagement from '../AccountManagement/AccountManagement';
+import ActiveInvestigations from '../Investigations/ActiveInvestigations';
+import TeamDeployments from '../Deployments/TeamDeployments';
 import './Dashboard.css';
 
 const MainDashboard = ({ user, onLogout }) => {
@@ -520,7 +526,7 @@ const MainDashboard = ({ user, onLogout }) => {
           <div className="logo">
             <span className="logo-icon">🛡️</span>
             <div>
-              <h1>Cybercrime Intelligence Portal</h1>
+              <h1>SafeYatra - Cybercrime Intelligence Portal</h1>
               <p>Welcome, {user.name}</p>
             </div>
           </div>
@@ -552,13 +558,13 @@ const MainDashboard = ({ user, onLogout }) => {
         {activeTab === 'samanvaya' && <SamanvayaPortal />}
         {activeTab === 'alerts' && renderAlerts()}
         {activeTab === 'map' && renderMap()}
-        {activeTab === 'coordination' && <div className="coming-soon">Cross-Agency Coordination Center - Coming Soon</div>}
-        {activeTab === 'reports' && <div className="coming-soon">Intelligence Reports - Coming Soon</div>}
+        {activeTab === 'coordination' && <CoordinationCenter />}
+        {activeTab === 'reports' && <IntelligenceReports />}
         {activeTab === 'banking' && <BankingOperations />}
-        {activeTab === 'fraud-reporting' && <div className="coming-soon">Citizen Financial Cyber Fraud Reporting System - Coming Soon</div>}
-        {activeTab === 'accounts' && <div className="coming-soon">Account Management - Coming Soon</div>}
-        {activeTab === 'investigations' && <div className="coming-soon">Active Investigations - Coming Soon</div>}
-        {activeTab === 'deployments' && <div className="coming-soon">Team Deployments - Coming Soon</div>}
+        {activeTab === 'fraud-reporting' && <FraudReportingSystem />}
+        {activeTab === 'accounts' && <AccountManagement />}
+        {activeTab === 'investigations' && <ActiveInvestigations />}
+        {activeTab === 'deployments' && <TeamDeployments />}
       </main>
     </div>
   );
