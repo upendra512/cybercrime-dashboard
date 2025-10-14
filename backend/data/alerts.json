@@ -1,0 +1,20 @@
+[
+  {
+    "atm_id": "ATM001",
+    "risk_score": 0.85,
+    "risk_label": "high",
+    "details": "Multiple complaints and fraud incidents detected."
+  },
+  {
+    "atm_id": "ATM002",
+    "risk_score": 0.45,
+    "risk_label": "medium",
+    "details": "Some anomalies in withdrawals."
+  },
+  {
+    "atm_id": "ATM003",
+    "risk_score": 0.20,
+    "risk_label": "low",
+    "details": "Normal activity."
+  }
+]

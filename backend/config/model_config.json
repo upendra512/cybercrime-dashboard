@@ -1,0 +1,51 @@
+{
+  "model_settings": {
+    "risk_threshold": 0.7,
+    "alert_cooldown": 300,
+    "max_alerts_per_hour": 50,
+    "geospatial_radius": 0.01,
+    "confidence_threshold": 0.6,
+    "ensemble_weights": {
+      "ml_model": 0.4,
+      "anomaly_detection": 0.2,
+      "geospatial_clustering": 0.1,
+      "rule_based": 0.3
+    }
+  },
+  "notification_settings": {
+    "email_enabled": true,
+    "sms_enabled": true,
+    "dashboard_enabled": true,
+    "api_webhook_enabled": true,
+    "critical_alert_threshold": 0.8,
+    "high_alert_threshold": 0.7,
+    "medium_alert_threshold": 0.4
+  },
+  "geospatial_settings": {
+    "grid_size": 0.005,
+    "cluster_eps": 0.01,
+    "min_samples": 2,
+    "heatmap_intensity_scale": 30,
+    "max_zoom_level": 18,
+    "default_center": {
+      "lat": 28.61,
+      "lon": 77.23
+    }
+  },
+  "security_settings": {
+    "jwt_secret": "cybercrime-framework-secret-2025",
+    "jwt_algorithm": "HS256",
+    "token_expiry_minutes": 30,
+    "max_login_attempts": 5,
+    "lockout_duration_minutes": 15,
+    "password_min_length": 8,
+    "require_special_chars": true
+  },
+  "performance_settings": {
+    "max_concurrent_requests": 100,
+    "request_timeout_seconds": 30,
+    "cache_ttl_seconds": 300,
+    "max_data_points": 10000,
+    "auto_refresh_interval": 30
+  }
+}

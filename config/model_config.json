@@ -1,0 +1,14 @@
+{
+  "model_type": "RandomForest",
+  "features": [
+    "complaints_last24h",
+    "withdrawal_anomaly",
+    "transaction_volume",
+    "fraud_incidents"
+  ],
+  "risk_thresholds": {
+    "high": 0.7,
+    "medium": 0.4,
+    "low": 0.0
+  }
+}
