@@ -1,6 +1,22 @@
 # 🛡️ Cybercrime Predictive Analytics Framework
 
 A comprehensive ML-powered system for predicting cybercrime hotspots and cash withdrawal locations, enabling proactive intervention by Law Enforcement Agencies (LEAs) and financial institutions.
+Problem Statement ID
+25257
+Problem Statement Title
+Development of a Predictive Analytics Framework for Cybercrime Complaints to Forecast Likely Cash Withdrawal Locations in Advance, Enabling Generation of Actionable Intelligence for Timely and Proactive Cybercrime Intervention.
+
+Key Deliverable: Component Description 
+
+a. Predictive Analytics Engine : AI/ML – based system to analyse historical cybercrime and financial data to predict potential withdrawal hotspots. Features include pattern detection, geospatial risk modelling and real-time alerts.
+
+ b. Risk Heatmap Dashboard : GIS-enabled dashboard visualizing real-time and potential risk zones with drill-down filters by time, location, and crime category etc. 
+
+c. Law Enforcement Interface : Secure interface for investigators to access alerts, intelligence reports, and evidence documentation.
+
+ d. Alert & Notification System : Real-time notifications to law enforcements, banks and I4C officers via SMS, email, API, or dashboard triggers.
+
+
 
 ## 🎯 Overview
 
