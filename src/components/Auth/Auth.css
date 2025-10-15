@@ -44,9 +44,32 @@
   z-index: 1;
 }
 
+/* Landscape variant */
+.auth-card.auth-landscape {
+  max-width: 1100px;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 30px;
+}
+
 .auth-header {
   text-align: center;
   margin-bottom: 40px;
+}
+
+.auth-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  justify-content: center;
+}
+
+.selector-label {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
 }
 
 .auth-logo .logo-icon {
@@ -143,6 +166,10 @@
   grid-template-columns: 1fr 1fr;
   gap: 12px;
   margin-top: 10px;
+}
+
+.user-type-selector.landscape {
+  grid-template-columns: 1fr 1fr;
 }
 
 .user-type-option {
@@ -279,6 +306,9 @@
   .auth-card {
     padding: 30px 20px;
     margin: 10px;
+  }
+  .auth-card.auth-landscape {
+    grid-template-columns: 1fr;
   }
   
   .user-type-selector {

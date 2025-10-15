@@ -1,14 +1,8 @@
-import React, { useState } from 'react';
+import React from 'react';
 import './Auth.css';
 import logo from '../../logo.png';
-const LoginPage = ({ onLogin }) => {
-  const [formData, setFormData] = useState({
-    email: '',
-    password: '',
-    userType: 'lea'
-  });
-  const [isLoading, setIsLoading] = useState(false);
 
+const LoginPage = ({ onLogin }) => {
   const userTypes = [
     { value: 'lea', label: 'Law Enforcement Agency (LEA)', icon: '👮‍♂️', description: 'Access to Samanvaya Portal data, investigation tools, and deployment coordination' },
     { value: 'i4c', label: 'Indian Cyber Crime Coordination Centre (I4C)', icon: '🛡️', description: 'Full access to cybercrime reporting portal, intelligence sharing, and system coordination' },
@@ -16,20 +10,14 @@ const LoginPage = ({ onLogin }) => {
     { value: 'admin', label: 'System Administrator', icon: '⚙️', description: 'Full system access, user management, and configuration control' }
   ];
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setIsLoading(true);
-    
-    // Simulate API call
-    setTimeout(() => {
-      onLogin({
-        userType: formData.userType,
-        email: formData.email,
-        name: `${formData.userType.toUpperCase()} User`,
-        permissions: getUserPermissions(formData.userType)
-      });
-      setIsLoading(false);
-    }, 1500);
+  const handleInstantLogin = (userType) => {
+    const selected = userTypes.find(t => t.value === userType);
+    onLogin({
+      userType,
+      email: `${userType}@safeyatra.gov.in`,
+      name: `${(selected?.label || userType).split('(')[0].trim()} User`,
+      permissions: getUserPermissions(userType)
+    });
   };
 
   const getUserPermissions = (userType) => {
@@ -44,71 +32,35 @@ const LoginPage = ({ onLogin }) => {
 
   return (
     <div className="auth-container">
-      <div className="auth-card">
+      <div className="auth-card auth-landscape">
         <div className="auth-header">
           <div className="auth-logo">
             <img src={logo} alt="SafeYatra Team Logo" className="team-logo" />
             <h1 className="team-name">SafeYatra</h1>
             <h2 className="portal-title">Cybercrime Intelligence Portal</h2>
-            <p className="portal-subtitle">Secure Access for Authorized Personnel</p>
+            <p className="portal-subtitle">Select your organization to continue</p>
           </div>
         </div>
 
-        <form onSubmit={handleSubmit} className="auth-form">
-          <div className="form-group">
-            <label>Select Organization Type</label>
-            <div className="user-type-selector">
-              {userTypes.map(type => (
-                <div
-                  key={type.value}
-                  className={`user-type-option ${formData.userType === type.value ? 'selected' : ''}`}
-                  onClick={() => setFormData({...formData, userType: type.value})}
-                >
-                  <span className="user-type-icon">{type.icon}</span>
-                  <div className="user-type-content">
-                    <span className="user-type-label">{type.label}</span>
-                    <span className="user-type-description">{type.description}</span>
-                  </div>
+        <div className="auth-body">
+          <label className="selector-label">Select Organization Type</label>
+          <div className="user-type-selector landscape">
+            {userTypes.map(type => (
+              <div
+                key={type.value}
+                className="user-type-option"
+                onClick={() => handleInstantLogin(type.value)}
+              >
+                <span className="user-type-icon">{type.icon}</span>
+                <div className="user-type-content">
+                  <span className="user-type-label">{type.label}</span>
+                  <span className="user-type-description">{type.description}</span>
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
-
-          <div className="form-group">
-            <label htmlFor="email">Email Address</label>
-            <input
-              type="email"
-              id="email"
-              value={formData.email}
-              onChange={(e) => setFormData({...formData, email: e.target.value})}
-              placeholder="Enter your official email"
-              required
-            />
-          </div>
-
-          <div className="form-group">
-            <label htmlFor="password">Password</label>
-            <input
-              type="password"
-              id="password"
-              value={formData.password}
-              onChange={(e) => setFormData({...formData, password: e.target.value})}
-              placeholder="Enter your password"
-              required
-            />
-          </div>
-
-          <button type="submit" className="auth-submit" disabled={isLoading}>
-            {isLoading ? (
-              <>
-                <div className="spinner"></div>
-                Authenticating...
-              </>
-            ) : (
-              'Access Portal'
-            )}
-          </button>
-        </form>
+          <div className="hint-text">Tip: Click a card to enter instantly. No password needed for demo.</div>
+        </div>
 
         <div className="auth-footer">
           <p>🔒 SafeYatra | Secure Government Portal | Authorized Access Only</p>
