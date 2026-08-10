@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import LoginPage from './components/Auth/LoginPage';
 import MainDashboard from './components/Dashboard/MainDashboard';
 import './App.css';
@@ -24,6 +25,7 @@ function App() {
       ) : (
         <MainDashboard user={user} onLogout={handleLogout} />
       )}
+      <Analytics />
     </div>
   );
 }
