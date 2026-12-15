@@ -1,0 +1,34 @@
+import unittest
+
+import pandas as pd
+
+from backend.app import add_risk_scores, api_info, health_check, load_data
+
+
+class RiskScoringTests(unittest.TestCase):
+    def test_generated_alerts_have_valid_scores_and_labels(self):
+        scored = add_risk_scores(load_data())
+
+        self.assertEqual(len(scored), 5)
+        self.assertTrue(scored["risk_score"].between(0, 1).all())
+        self.assertTrue(set(scored["risk_label"]).issubset({"low", "medium", "high"}))
+
+    def test_scores_are_clipped_to_the_supported_range(self):
+        frame = pd.DataFrame([{
+            "complaints_last24h": 100,
+            "withdrawal_anomaly": 20,
+            "fraud_incidents": 50,
+            "transaction_volume": 200000,
+        }])
+
+        scored = add_risk_scores(frame)
+        self.assertEqual(scored.loc[0, "risk_score"], 1)
+        self.assertEqual(scored.loc[0, "risk_label"], "high")
+
+    def test_health_responses_are_stable(self):
+        self.assertEqual(api_info()["status"], "ok")
+        self.assertEqual(health_check(), {"status": "healthy"})
+
+
+if __name__ == "__main__":
+    unittest.main()
