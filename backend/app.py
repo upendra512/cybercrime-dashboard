@@ -25,6 +25,14 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+@app.get("/")
+def api_info():
+    return {"name": "Cybercrime Predictive Analytics API", "status": "ok"}
+
+@app.get("/health")
+def health_check():
+    return {"status": "healthy"}
+
 def load_data():
     # Generate synthetic data
     np.random.seed(42)
