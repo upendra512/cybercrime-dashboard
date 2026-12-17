@@ -6,6 +6,13 @@ from backend.app import add_risk_scores, api_info, health_check, load_data
 
 
 class RiskScoringTests(unittest.TestCase):
+    def test_synthetic_data_is_reproducible_without_mutating_global_rng(self):
+        first = load_data(n_atms=3, seed=7).drop(columns=["last_updated"])
+        second = load_data(n_atms=3, seed=7).drop(columns=["last_updated"])
+        pd.testing.assert_frame_equal(first, second)
+        with self.assertRaisesRegex(ValueError, "between 1 and 10000"):
+            load_data(n_atms=0)
+
     def test_generated_alerts_have_valid_scores_and_labels(self):
         scored = add_risk_scores(load_data())
 

@@ -33,22 +33,23 @@ def api_info():
 def health_check():
     return {"status": "healthy"}
 
-def load_data():
+def load_data(n_atms=5, seed=42):
     # Generate synthetic data
-    np.random.seed(42)
-    n_atms = 5
+    if not isinstance(n_atms, int) or not 1 <= n_atms <= 10_000:
+        raise ValueError("n_atms must be an integer between 1 and 10000")
+    rng = np.random.default_rng(seed)
     data = []
     banks = ["SBI", "HDFC", "ICICI", "Axis", "PNB"]
     for i in range(n_atms):
         data.append({
             "atm_id": f"ATM{i+1:03d}",
-            "lat": 28.6 + np.random.rand()/10,
-            "lon": 77.2 + np.random.rand()/10,
-            "bank": np.random.choice(banks),
-            "complaints_last24h": np.random.randint(0, 20),
-            "withdrawal_anomaly": np.random.uniform(-2, 2),
-            "transaction_volume": np.random.randint(1000, 20000),
-            "fraud_incidents": np.random.randint(0, 5),
+            "lat": 28.6 + rng.random()/10,
+            "lon": 77.2 + rng.random()/10,
+            "bank": rng.choice(banks),
+            "complaints_last24h": rng.integers(0, 20),
+            "withdrawal_anomaly": rng.uniform(-2, 2),
+            "transaction_volume": rng.integers(1000, 20000),
+            "fraud_incidents": rng.integers(0, 5),
             "last_updated": datetime.now().isoformat(),
         })
     return pd.DataFrame(data)
