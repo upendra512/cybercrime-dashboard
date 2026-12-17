@@ -13,6 +13,11 @@ class RiskScoringTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "between 1 and 10000"):
             load_data(n_atms=0)
 
+    def test_generated_rows_share_an_explicit_utc_timestamp(self):
+        frame = load_data(n_atms=3)
+        self.assertEqual(frame["last_updated"].nunique(), 1)
+        self.assertTrue(frame.loc[0, "last_updated"].endswith("+00:00"))
+
     def test_generated_alerts_have_valid_scores_and_labels(self):
         scored = add_risk_scores(load_data())
 

@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 import pandas as pd
 import numpy as np
-from datetime import datetime
+from datetime import datetime, timezone
 import os
 
 from dotenv import load_dotenv
@@ -40,6 +40,7 @@ def load_data(n_atms=5, seed=42):
     rng = np.random.default_rng(seed)
     data = []
     banks = ["SBI", "HDFC", "ICICI", "Axis", "PNB"]
+    generated_at = datetime.now(timezone.utc).isoformat()
     for i in range(n_atms):
         data.append({
             "atm_id": f"ATM{i+1:03d}",
@@ -50,7 +51,7 @@ def load_data(n_atms=5, seed=42):
             "withdrawal_anomaly": rng.uniform(-2, 2),
             "transaction_volume": rng.integers(1000, 20000),
             "fraud_incidents": rng.integers(0, 5),
-            "last_updated": datetime.now().isoformat(),
+            "last_updated": generated_at,
         })
     return pd.DataFrame(data)
 
@@ -88,6 +89,6 @@ def get_analytics():
             "medium_risk": medium_risk_count,
             "low_risk": low_risk_count,
             "avg_risk_score": float(df['risk_score'].mean()),
-            "last_updated": datetime.now().isoformat()
+            "last_updated": datetime.now(timezone.utc).isoformat()
         }
     }
