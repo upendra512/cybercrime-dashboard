@@ -55,7 +55,18 @@ def load_data(n_atms=5, seed=42):
         })
     return pd.DataFrame(data)
 
+RISK_FEATURES = {
+    "complaints_last24h", "withdrawal_anomaly", "fraud_incidents", "transaction_volume"
+}
+
 def add_risk_scores(df):
+    missing = sorted(RISK_FEATURES.difference(df.columns))
+    if missing:
+        raise ValueError(f"Missing risk features: {', '.join(missing)}")
+    numeric = df[list(RISK_FEATURES)].apply(pd.to_numeric, errors="coerce")
+    if not np.isfinite(numeric.to_numpy()).all():
+        raise ValueError("Risk features must contain only finite numeric values")
+    df = df.copy()
     df['risk_score'] = (
         0.3 * df['complaints_last24h']/20 +
         0.3 * np.abs(df['withdrawal_anomaly'])/2 +
