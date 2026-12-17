@@ -3,7 +3,7 @@ import unittest
 import pandas as pd
 
 from backend.app import (
-    add_risk_scores, api_info, get_high_risk_alerts, health_check, load_data,
+    add_risk_scores, api_info, get_analytics, get_high_risk_alerts, health_check, load_data,
 )
 
 
@@ -59,6 +59,12 @@ class RiskScoringTests(unittest.TestCase):
     def test_high_risk_endpoint_never_returns_lower_risk_rows(self):
         alerts = get_high_risk_alerts()
         self.assertTrue(all(alert["risk_label"] == "high" for alert in alerts))
+
+    def test_analytics_risk_buckets_cover_every_atm(self):
+        summary = get_analytics()["summary"]
+        bucket_total = summary["high_risk"] + summary["medium_risk"] + summary["low_risk"]
+        self.assertEqual(bucket_total, summary["total_atms"])
+        self.assertTrue(0 <= summary["avg_risk_score"] <= 1)
 
 
 if __name__ == "__main__":

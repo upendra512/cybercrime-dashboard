@@ -94,16 +94,15 @@ def get_high_risk_alerts():
 def get_analytics():
     df = load_data()
     df = add_risk_scores(df)
-    total_atms = len(df)
-    high_risk_count = len(df[df['risk_score'] > 0.7])
-    medium_risk_count = len(df[(df['risk_score'] > 0.4) & (df['risk_score'] <= 0.7)])
-    low_risk_count = len(df[df['risk_score'] <= 0.4])
+    risk_counts = df["risk_label"].value_counts().reindex(
+        ["high", "medium", "low"], fill_value=0
+    )
     return {
         "summary": {
-            "total_atms": total_atms,
-            "high_risk": high_risk_count,
-            "medium_risk": medium_risk_count,
-            "low_risk": low_risk_count,
+            "total_atms": int(len(df)),
+            "high_risk": int(risk_counts["high"]),
+            "medium_risk": int(risk_counts["medium"]),
+            "low_risk": int(risk_counts["low"]),
             "avg_risk_score": float(df['risk_score'].mean()),
             "last_updated": datetime.now(timezone.utc).isoformat()
         }
