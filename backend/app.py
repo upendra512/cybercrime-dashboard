@@ -85,6 +85,11 @@ def get_alerts():
     df = add_risk_scores(df)
     return df.to_dict(orient="records")
 
+@app.get("/alerts/high-risk")
+def get_high_risk_alerts():
+    df = add_risk_scores(load_data())
+    return df[df["risk_label"] == "high"].to_dict(orient="records")
+
 @app.get("/analytics")
 def get_analytics():
     df = load_data()

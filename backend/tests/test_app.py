@@ -2,7 +2,9 @@ import unittest
 
 import pandas as pd
 
-from backend.app import add_risk_scores, api_info, health_check, load_data
+from backend.app import (
+    add_risk_scores, api_info, get_high_risk_alerts, health_check, load_data,
+)
 
 
 class RiskScoringTests(unittest.TestCase):
@@ -53,6 +55,10 @@ class RiskScoringTests(unittest.TestCase):
     def test_health_responses_are_stable(self):
         self.assertEqual(api_info()["status"], "ok")
         self.assertEqual(health_check(), {"status": "healthy"})
+
+    def test_high_risk_endpoint_never_returns_lower_risk_rows(self):
+        alerts = get_high_risk_alerts()
+        self.assertTrue(all(alert["risk_label"] == "high" for alert in alerts))
 
 
 if __name__ == "__main__":
