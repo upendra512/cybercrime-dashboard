@@ -58,6 +58,7 @@ def load_data(n_atms=5, seed=42):
 RISK_FEATURES = {
     "complaints_last24h", "withdrawal_anomaly", "fraud_incidents", "transaction_volume"
 }
+NONNEGATIVE_FEATURES = {"complaints_last24h", "fraud_incidents", "transaction_volume"}
 
 def add_risk_scores(df):
     missing = sorted(RISK_FEATURES.difference(df.columns))
@@ -66,6 +67,8 @@ def add_risk_scores(df):
     numeric = df[list(RISK_FEATURES)].apply(pd.to_numeric, errors="coerce")
     if not np.isfinite(numeric.to_numpy()).all():
         raise ValueError("Risk features must contain only finite numeric values")
+    if (numeric[list(NONNEGATIVE_FEATURES)] < 0).any().any():
+        raise ValueError("Counts and transaction volume cannot be negative")
     df = df.copy()
     df['risk_score'] = (
         0.3 * numeric['complaints_last24h']/20 +

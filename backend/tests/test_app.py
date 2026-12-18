@@ -62,6 +62,19 @@ class RiskScoringTests(unittest.TestCase):
         scored = add_risk_scores(frame)
         self.assertAlmostEqual(scored.loc[0, "risk_score"], 0.48)
 
+    def test_scoring_rejects_negative_counts_and_volume(self):
+        valid = {
+            "complaints_last24h": 1,
+            "withdrawal_anomaly": -1,
+            "fraud_incidents": 1,
+            "transaction_volume": 1000,
+        }
+        for feature in ("complaints_last24h", "fraud_incidents", "transaction_volume"):
+            row = valid.copy()
+            row[feature] = -1
+            with self.assertRaisesRegex(ValueError, "cannot be negative"):
+                add_risk_scores(pd.DataFrame([row]))
+
     def test_health_responses_are_stable(self):
         self.assertEqual(api_info()["status"], "ok")
         self.assertEqual(health_check(), {"status": "healthy"})
