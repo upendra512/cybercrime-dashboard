@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 import pandas as pd
 import numpy as np
@@ -84,20 +84,26 @@ def add_risk_scores(df):
     )
     return df
 
+def request_data(n_atms, seed):
+    try:
+        return load_data(n_atms=n_atms, seed=seed)
+    except ValueError as error:
+        raise HTTPException(status_code=422, detail=str(error)) from error
+
 @app.get("/alerts")
-def get_alerts():
-    df = load_data()
+def get_alerts(n_atms: int = 5, seed: int = 42):
+    df = request_data(n_atms, seed)
     df = add_risk_scores(df)
     return df.to_dict(orient="records")
 
 @app.get("/alerts/high-risk")
-def get_high_risk_alerts():
-    df = add_risk_scores(load_data())
+def get_high_risk_alerts(n_atms: int = 5, seed: int = 42):
+    df = add_risk_scores(request_data(n_atms, seed))
     return df[df["risk_label"] == "high"].to_dict(orient="records")
 
 @app.get("/analytics")
-def get_analytics():
-    df = load_data()
+def get_analytics(n_atms: int = 5, seed: int = 42):
+    df = request_data(n_atms, seed)
     df = add_risk_scores(df)
     risk_counts = df["risk_label"].value_counts().reindex(
         ["high", "medium", "low"], fill_value=0

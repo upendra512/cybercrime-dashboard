@@ -1,9 +1,11 @@
 import unittest
 
 import pandas as pd
+from fastapi import HTTPException
 
 from backend.app import (
-    add_risk_scores, api_info, get_analytics, get_high_risk_alerts, health_check, load_data,
+    add_risk_scores, api_info, get_alerts, get_analytics, get_high_risk_alerts,
+    health_check, load_data,
 )
 
 
@@ -88,6 +90,18 @@ class RiskScoringTests(unittest.TestCase):
     def test_high_risk_endpoint_never_returns_lower_risk_rows(self):
         alerts = get_high_risk_alerts()
         self.assertTrue(all(alert["risk_label"] == "high" for alert in alerts))
+
+    def test_alert_endpoints_accept_bounded_reproducible_inputs(self):
+        first = get_alerts(n_atms=3, seed=7)
+        second = get_alerts(n_atms=3, seed=7)
+        self.assertEqual(
+            [{key: value for key, value in row.items() if key != "last_updated"} for row in first],
+            [{key: value for key, value in row.items() if key != "last_updated"} for row in second],
+        )
+        self.assertEqual(len(first), 3)
+        with self.assertRaises(HTTPException) as context:
+            get_alerts(n_atms=0, seed=7)
+        self.assertEqual(context.exception.status_code, 422)
 
     def test_analytics_risk_buckets_cover_every_atm(self):
         summary = get_analytics()["summary"]
