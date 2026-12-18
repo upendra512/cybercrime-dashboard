@@ -115,6 +115,6 @@ def get_analytics(n_atms: int = 5, seed: int = 42):
             "medium_risk": int(risk_counts["medium"]),
             "low_risk": int(risk_counts["low"]),
             "avg_risk_score": float(df['risk_score'].mean()),
-            "last_updated": datetime.now(timezone.utc).isoformat()
+            "last_updated": df["last_updated"].max()
         }
     }

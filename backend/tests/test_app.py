@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 
 import pandas as pd
 from fastapi import HTTPException
@@ -108,6 +109,19 @@ class RiskScoringTests(unittest.TestCase):
         bucket_total = summary["high_risk"] + summary["medium_risk"] + summary["low_risk"]
         self.assertEqual(bucket_total, summary["total_atms"])
         self.assertTrue(0 <= summary["avg_risk_score"] <= 1)
+
+    def test_analytics_reports_the_scored_data_timestamp(self):
+        timestamp = "2026-12-18T04:00:00+00:00"
+        frame = pd.DataFrame([{
+            "complaints_last24h": 1,
+            "withdrawal_anomaly": 0.1,
+            "fraud_incidents": 0,
+            "transaction_volume": 1000,
+            "last_updated": timestamp,
+        }])
+        with patch("backend.app.load_data", return_value=frame):
+            summary = get_analytics()["summary"]
+        self.assertEqual(summary["last_updated"], timestamp)
 
 
 if __name__ == "__main__":
