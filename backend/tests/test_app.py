@@ -52,6 +52,16 @@ class RiskScoringTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Missing risk features"):
             add_risk_scores(frame.drop(columns=["fraud_incidents"]))
 
+    def test_scoring_normalizes_numeric_strings(self):
+        frame = pd.DataFrame([{
+            "complaints_last24h": "10",
+            "withdrawal_anomaly": "1.0",
+            "fraud_incidents": "2",
+            "transaction_volume": "10000",
+        }])
+        scored = add_risk_scores(frame)
+        self.assertAlmostEqual(scored.loc[0, "risk_score"], 0.48)
+
     def test_health_responses_are_stable(self):
         self.assertEqual(api_info()["status"], "ok")
         self.assertEqual(health_check(), {"status": "healthy"})

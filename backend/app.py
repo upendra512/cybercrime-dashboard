@@ -68,10 +68,10 @@ def add_risk_scores(df):
         raise ValueError("Risk features must contain only finite numeric values")
     df = df.copy()
     df['risk_score'] = (
-        0.3 * df['complaints_last24h']/20 +
-        0.3 * np.abs(df['withdrawal_anomaly'])/2 +
-        0.2 * df['fraud_incidents']/5 +
-        0.2 * df['transaction_volume']/20000
+        0.3 * numeric['complaints_last24h']/20 +
+        0.3 * np.abs(numeric['withdrawal_anomaly'])/2 +
+        0.2 * numeric['fraud_incidents']/5 +
+        0.2 * numeric['transaction_volume']/20000
     )
     df['risk_score'] = df['risk_score'].clip(0, 1)
     df['risk_label'] = df['risk_score'].apply(
