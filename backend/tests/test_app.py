@@ -14,6 +14,12 @@ class RiskScoringTests(unittest.TestCase):
         pd.testing.assert_frame_equal(first, second)
         with self.assertRaisesRegex(ValueError, "between 1 and 10000"):
             load_data(n_atms=0)
+        with self.assertRaisesRegex(ValueError, "between 1 and 10000"):
+            load_data(n_atms=True)
+        with self.assertRaisesRegex(ValueError, "non-negative integer"):
+            load_data(seed=-1)
+        with self.assertRaisesRegex(ValueError, "non-negative integer"):
+            load_data(seed=True)
 
     def test_generated_rows_share_an_explicit_utc_timestamp(self):
         frame = load_data(n_atms=3)

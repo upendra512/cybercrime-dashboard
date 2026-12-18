@@ -35,8 +35,10 @@ def health_check():
 
 def load_data(n_atms=5, seed=42):
     # Generate synthetic data
-    if not isinstance(n_atms, int) or not 1 <= n_atms <= 10_000:
+    if isinstance(n_atms, bool) or not isinstance(n_atms, int) or not 1 <= n_atms <= 10_000:
         raise ValueError("n_atms must be an integer between 1 and 10000")
+    if isinstance(seed, bool) or not isinstance(seed, (int, np.integer)) or seed < 0:
+        raise ValueError("seed must be a non-negative integer")
     rng = np.random.default_rng(seed)
     data = []
     banks = ["SBI", "HDFC", "ICICI", "Axis", "PNB"]
