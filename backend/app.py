@@ -145,3 +145,17 @@ def get_analytics(n_atms: int = 5, seed: int = 42):
             "last_updated": df["last_updated"].max()
         }
     }
+
+@app.get("/analytics/banks")
+def get_bank_analytics(n_atms: int = 5, seed: int = 42):
+    df = add_risk_scores(request_data(n_atms, seed))
+    rows = []
+    for bank, group in df.groupby("bank", sort=True):
+        rows.append({
+            "bank": bank,
+            "atm_count": int(len(group)),
+            "high_risk": int((group["risk_label"] == "high").sum()),
+            "avg_risk_score": float(group["risk_score"].mean()),
+            "max_risk_score": float(group["risk_score"].max()),
+        })
+    return rows

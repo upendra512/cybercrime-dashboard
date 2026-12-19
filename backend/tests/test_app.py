@@ -5,8 +5,8 @@ import pandas as pd
 from fastapi import HTTPException
 
 from backend.app import (
-    add_risk_scores, api_info, get_alert, get_alerts, get_analytics, get_heatmap,
-    get_high_risk_alerts, health_check, load_data,
+    add_risk_scores, api_info, get_alert, get_alerts, get_analytics,
+    get_bank_analytics, get_heatmap, get_high_risk_alerts, health_check, load_data,
 )
 
 
@@ -161,6 +161,12 @@ class RiskScoringTests(unittest.TestCase):
         with patch("backend.app.load_data", return_value=frame):
             summary = get_analytics()["summary"]
         self.assertEqual(summary["last_updated"], timestamp)
+
+    def test_bank_analytics_accounts_for_every_generated_atm(self):
+        rows = get_bank_analytics(n_atms=20, seed=11)
+        self.assertEqual(sum(row["atm_count"] for row in rows), 20)
+        self.assertEqual([row["bank"] for row in rows], sorted(row["bank"] for row in rows))
+        self.assertTrue(all(0 <= row["avg_risk_score"] <= row["max_risk_score"] <= 1 for row in rows))
 
 
 if __name__ == "__main__":
