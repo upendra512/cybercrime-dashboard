@@ -5,7 +5,7 @@ import pandas as pd
 from fastapi import HTTPException
 
 from backend.app import (
-    add_risk_scores, api_info, get_alert, get_alerts, get_analytics,
+    add_risk_scores, api_info, get_alert, get_alerts, get_alerts_by_risk, get_analytics,
     get_bank_analytics, get_heatmap, get_high_risk_alerts, health_check, load_data,
     parse_cors_origins,
 )
@@ -141,6 +141,14 @@ class RiskScoringTests(unittest.TestCase):
         with self.assertRaises(HTTPException) as missing:
             get_alert("ATM999", n_atms=3)
         self.assertEqual(missing.exception.status_code, 404)
+
+    def test_alerts_can_be_filtered_by_validated_risk_label(self):
+        for label in ("low", "medium", "high"):
+            rows = get_alerts_by_risk(label, n_atms=25, seed=13)
+            self.assertTrue(all(row["risk_label"] == label for row in rows))
+        with self.assertRaises(HTTPException) as invalid:
+            get_alerts_by_risk("critical")
+        self.assertEqual(invalid.exception.status_code, 422)
 
     def test_alert_endpoints_accept_bounded_reproducible_inputs(self):
         first = get_alerts(n_atms=3, seed=7)

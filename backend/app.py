@@ -141,6 +141,13 @@ def get_alert(atm_id: str, n_atms: int = 5, seed: int = 42):
         raise HTTPException(status_code=404, detail="ATM alert not found")
     return match.iloc[0].to_dict()
 
+@app.get("/alerts/by-risk/{risk_label}")
+def get_alerts_by_risk(risk_label: str, n_atms: int = 5, seed: int = 42):
+    if risk_label not in {"low", "medium", "high"}:
+        raise HTTPException(status_code=422, detail="risk_label must be low, medium, or high")
+    df = add_risk_scores(request_data(n_atms, seed))
+    return df[df["risk_label"] == risk_label].to_dict(orient="records")
+
 @app.get("/analytics")
 def get_analytics(n_atms: int = 5, seed: int = 42):
     df = request_data(n_atms, seed)
