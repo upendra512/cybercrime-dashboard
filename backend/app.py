@@ -4,6 +4,7 @@ import pandas as pd
 import numpy as np
 from datetime import datetime, timezone
 import os
+import re
 
 from dotenv import load_dotenv
 
@@ -116,6 +117,16 @@ def get_heatmap(n_atms: int = 5, seed: int = 42):
     return df[["atm_id", "lat", "lon", "risk_score", "risk_label"]].to_dict(
         orient="records"
     )
+
+@app.get("/alerts/{atm_id}")
+def get_alert(atm_id: str, n_atms: int = 5, seed: int = 42):
+    if re.fullmatch(r"ATM\d{3,5}", atm_id) is None:
+        raise HTTPException(status_code=422, detail="atm_id must use the ATM000 format")
+    df = add_risk_scores(request_data(n_atms, seed))
+    match = df[df["atm_id"] == atm_id]
+    if match.empty:
+        raise HTTPException(status_code=404, detail="ATM alert not found")
+    return match.iloc[0].to_dict()
 
 @app.get("/analytics")
 def get_analytics(n_atms: int = 5, seed: int = 42):
