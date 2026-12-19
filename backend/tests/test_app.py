@@ -5,8 +5,8 @@ import pandas as pd
 from fastapi import HTTPException
 
 from backend.app import (
-    add_risk_scores, api_info, get_alerts, get_analytics, get_high_risk_alerts,
-    health_check, load_data,
+    add_risk_scores, api_info, get_alerts, get_analytics, get_heatmap,
+    get_high_risk_alerts, health_check, load_data,
 )
 
 
@@ -112,6 +112,14 @@ class RiskScoringTests(unittest.TestCase):
     def test_high_risk_endpoint_never_returns_lower_risk_rows(self):
         alerts = get_high_risk_alerts()
         self.assertTrue(all(alert["risk_label"] == "high" for alert in alerts))
+
+    def test_heatmap_returns_bounded_geospatial_risk_points(self):
+        points = get_heatmap(n_atms=4, seed=9)
+        self.assertEqual(len(points), 4)
+        self.assertEqual(
+            set(points[0]), {"atm_id", "lat", "lon", "risk_score", "risk_label"}
+        )
+        self.assertTrue(all(0 <= point["risk_score"] <= 1 for point in points))
 
     def test_alert_endpoints_accept_bounded_reproducible_inputs(self):
         first = get_alerts(n_atms=3, seed=7)

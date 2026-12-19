@@ -110,6 +110,13 @@ def get_high_risk_alerts(n_atms: int = 5, seed: int = 42):
     df = add_risk_scores(request_data(n_atms, seed))
     return df[df["risk_label"] == "high"].to_dict(orient="records")
 
+@app.get("/heatmap")
+def get_heatmap(n_atms: int = 5, seed: int = 42):
+    df = add_risk_scores(request_data(n_atms, seed))
+    return df[["atm_id", "lat", "lon", "risk_score", "risk_label"]].to_dict(
+        orient="records"
+    )
+
 @app.get("/analytics")
 def get_analytics(n_atms: int = 5, seed: int = 42):
     df = request_data(n_atms, seed)
