@@ -7,6 +7,7 @@ from fastapi import HTTPException
 from backend.app import (
     add_risk_scores, api_info, get_alert, get_alerts, get_analytics,
     get_bank_analytics, get_heatmap, get_high_risk_alerts, health_check, load_data,
+    parse_cors_origins,
 )
 
 
@@ -108,6 +109,16 @@ class RiskScoringTests(unittest.TestCase):
     def test_health_responses_are_stable(self):
         self.assertEqual(api_info()["status"], "ok")
         self.assertEqual(health_check(), {"status": "healthy"})
+
+    def test_cors_configuration_rejects_unsafe_origin_combinations(self):
+        self.assertEqual(
+            parse_cors_origins("https://dashboard.example, http://localhost:3000/"),
+            (["https://dashboard.example", "http://localhost:3000"], True),
+        )
+        self.assertEqual(parse_cors_origins("*"), (["*"], False))
+        for value in ("*,https://dashboard.example", "file:///tmp/app", "https://example/a"):
+            with self.assertRaises(ValueError):
+                parse_cors_origins(value)
 
     def test_high_risk_endpoint_never_returns_lower_risk_rows(self):
         alerts = get_high_risk_alerts()

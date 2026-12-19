@@ -5,6 +5,7 @@ import numpy as np
 from datetime import datetime, timezone
 import os
 import re
+from urllib.parse import urlparse
 
 from dotenv import load_dotenv
 
@@ -12,16 +13,28 @@ load_dotenv()
 
 app = FastAPI()
 
-cors_origins = [
-    origin.strip()
-    for origin in os.getenv("CORS_ORIGINS", "http://localhost:3000").split(",")
-    if origin.strip()
-]
+def parse_cors_origins(value):
+    origins = [origin.strip().rstrip("/") for origin in value.split(",") if origin.strip()]
+    if not origins:
+        return ["http://localhost:3000"], True
+    if "*" in origins:
+        if len(origins) != 1:
+            raise ValueError("CORS wildcard cannot be combined with explicit origins")
+        return origins, False
+    for origin in origins:
+        parsed = urlparse(origin)
+        if parsed.scheme not in {"http", "https"} or not parsed.netloc or parsed.path:
+            raise ValueError("CORS origins must be HTTP origins without paths")
+    return origins, True
+
+cors_origins, cors_credentials = parse_cors_origins(
+    os.getenv("CORS_ORIGINS", "http://localhost:3000")
+)
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=cors_origins,
-    allow_credentials=True,
+    allow_credentials=cors_credentials,
     allow_methods=["*"],
     allow_headers=["*"],
 )
