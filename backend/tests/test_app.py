@@ -48,6 +48,23 @@ class RiskScoringTests(unittest.TestCase):
         self.assertEqual(scored.loc[0, "risk_score"], 1)
         self.assertEqual(scored.loc[0, "risk_label"], "high")
 
+    def test_threshold_boundaries_enter_the_higher_risk_bucket(self):
+        frame = pd.DataFrame([
+            {
+                "complaints_last24h": 0,
+                "withdrawal_anomaly": 0,
+                "fraud_incidents": 0,
+                "transaction_volume": 40000,
+            },
+            {
+                "complaints_last24h": 20,
+                "withdrawal_anomaly": 0,
+                "fraud_incidents": 0,
+                "transaction_volume": 40000,
+            },
+        ])
+        self.assertEqual(add_risk_scores(frame)["risk_label"].tolist(), ["medium", "high"])
+
     def test_scoring_validates_schema_without_mutating_input(self):
         frame = pd.DataFrame([{
             "complaints_last24h": 1,

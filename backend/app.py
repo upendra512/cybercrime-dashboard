@@ -61,6 +61,8 @@ RISK_FEATURES = {
     "complaints_last24h", "withdrawal_anomaly", "fraud_incidents", "transaction_volume"
 }
 NONNEGATIVE_FEATURES = {"complaints_last24h", "fraud_incidents", "transaction_volume"}
+HIGH_RISK_THRESHOLD = 0.7
+MEDIUM_RISK_THRESHOLD = 0.4
 
 def add_risk_scores(df):
     if df.empty:
@@ -82,7 +84,10 @@ def add_risk_scores(df):
     )
     df['risk_score'] = df['risk_score'].clip(0, 1)
     df['risk_label'] = df['risk_score'].apply(
-        lambda x: 'high' if x > 0.7 else ('medium' if x > 0.4 else 'low')
+        lambda x: (
+            'high' if x >= HIGH_RISK_THRESHOLD
+            else ('medium' if x >= MEDIUM_RISK_THRESHOLD else 'low')
+        )
     )
     return df
 
