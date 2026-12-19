@@ -89,6 +89,8 @@ class RiskScoringTests(unittest.TestCase):
         }])
         scored = add_risk_scores(frame)
         self.assertAlmostEqual(scored.loc[0, "risk_score"], 0.48)
+        self.assertEqual(scored.loc[0, "complaints_last24h"], 10)
+        self.assertNotIsInstance(scored.loc[0, "transaction_volume"], str)
 
     def test_scoring_rejects_negative_counts_and_volume(self):
         valid = {
