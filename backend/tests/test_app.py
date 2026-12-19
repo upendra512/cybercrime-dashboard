@@ -60,6 +60,8 @@ class RiskScoringTests(unittest.TestCase):
         self.assertIn("risk_score", scored.columns)
         with self.assertRaisesRegex(ValueError, "Missing risk features"):
             add_risk_scores(frame.drop(columns=["fraud_incidents"]))
+        with self.assertRaisesRegex(ValueError, "at least one record"):
+            add_risk_scores(pd.DataFrame(columns=frame.columns))
 
     def test_scoring_normalizes_numeric_strings(self):
         frame = pd.DataFrame([{

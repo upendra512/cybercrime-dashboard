@@ -63,6 +63,8 @@ RISK_FEATURES = {
 NONNEGATIVE_FEATURES = {"complaints_last24h", "fraud_incidents", "transaction_volume"}
 
 def add_risk_scores(df):
+    if df.empty:
+        raise ValueError("Risk scoring requires at least one record")
     missing = sorted(RISK_FEATURES.difference(df.columns))
     if missing:
         raise ValueError(f"Missing risk features: {', '.join(missing)}")
