@@ -116,6 +116,18 @@ class RiskScoringTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "boolean"):
             add_risk_scores(pd.DataFrame([row]))
 
+    def test_scoring_rejects_fractional_count_features(self):
+        valid = {
+            "complaints_last24h": 1,
+            "withdrawal_anomaly": 0.2,
+            "fraud_incidents": 1,
+            "transaction_volume": 1000,
+        }
+        for feature in ("complaints_last24h", "fraud_incidents", "transaction_volume"):
+            row = {**valid, feature: 1.5}
+            with self.subTest(feature=feature), self.assertRaisesRegex(ValueError, "whole numbers"):
+                add_risk_scores(pd.DataFrame([row]))
+
     def test_health_responses_are_stable(self):
         self.assertEqual(api_info()["status"], "ok")
         self.assertEqual(health_check(), {"status": "healthy"})

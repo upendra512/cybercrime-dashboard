@@ -84,6 +84,7 @@ RISK_FEATURES = (
     "complaints_last24h", "withdrawal_anomaly", "fraud_incidents", "transaction_volume"
 )
 NONNEGATIVE_FEATURES = ("complaints_last24h", "fraud_incidents", "transaction_volume")
+INTEGER_FEATURES = ("complaints_last24h", "fraud_incidents", "transaction_volume")
 HIGH_RISK_THRESHOLD = 0.7
 MEDIUM_RISK_THRESHOLD = 0.4
 
@@ -103,6 +104,8 @@ def add_risk_scores(df):
         raise ValueError("Risk features must contain only finite numeric values")
     if (numeric[list(NONNEGATIVE_FEATURES)] < 0).any().any():
         raise ValueError("Counts and transaction volume cannot be negative")
+    if (numeric[list(INTEGER_FEATURES)] % 1 != 0).any().any():
+        raise ValueError("Counts and transaction volume must be whole numbers")
     df = df.copy()
     for feature in RISK_FEATURES:
         df[feature] = numeric[feature]
