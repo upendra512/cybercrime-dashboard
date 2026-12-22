@@ -106,6 +106,16 @@ class RiskScoringTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "cannot be negative"):
                 add_risk_scores(pd.DataFrame([row]))
 
+    def test_scoring_rejects_boolean_features(self):
+        row = {
+            "complaints_last24h": True,
+            "withdrawal_anomaly": 0.2,
+            "fraud_incidents": 1,
+            "transaction_volume": 1000,
+        }
+        with self.assertRaisesRegex(ValueError, "boolean"):
+            add_risk_scores(pd.DataFrame([row]))
+
     def test_health_responses_are_stable(self):
         self.assertEqual(api_info()["status"], "ok")
         self.assertEqual(health_check(), {"status": "healthy"})

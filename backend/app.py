@@ -93,6 +93,11 @@ def add_risk_scores(df):
     missing = sorted(set(RISK_FEATURES).difference(df.columns))
     if missing:
         raise ValueError(f"Missing risk features: {', '.join(missing)}")
+    if any(
+        isinstance(value, (bool, np.bool_))
+        for value in df[list(RISK_FEATURES)].to_numpy().flat
+    ):
+        raise ValueError("Risk features cannot contain boolean values")
     numeric = df[list(RISK_FEATURES)].apply(pd.to_numeric, errors="coerce")
     if not np.isfinite(numeric.to_numpy()).all():
         raise ValueError("Risk features must contain only finite numeric values")
