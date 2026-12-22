@@ -23,7 +23,16 @@ def parse_cors_origins(value):
         return origins, False
     for origin in origins:
         parsed = urlparse(origin)
-        if parsed.scheme not in {"http", "https"} or not parsed.netloc or parsed.path:
+        if (
+            parsed.scheme not in {"http", "https"}
+            or not parsed.netloc
+            or parsed.path
+            or parsed.params
+            or parsed.query
+            or parsed.fragment
+            or parsed.username
+            or parsed.password
+        ):
             raise ValueError("CORS origins must be HTTP origins without paths")
     return origins, True
 
