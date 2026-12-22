@@ -191,6 +191,11 @@
   transform: translateY(-2px);
 }
 
+.user-type-option:focus-visible {
+  outline: 3px solid #64b5f6;
+  outline-offset: 2px;
+}
+
 .user-type-option.selected {
   background: rgba(100, 181, 246, 0.2);
   border-color: #64b5f6;

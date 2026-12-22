@@ -46,7 +46,8 @@ const LoginPage = ({ onLogin }) => {
           <label className="selector-label">Select Organization Type</label>
           <div className="user-type-selector landscape">
             {userTypes.map(type => (
-              <div
+              <button
+                type="button"
                 key={type.value}
                 className="user-type-option"
                 onClick={() => handleInstantLogin(type.value)}
@@ -56,7 +57,7 @@ const LoginPage = ({ onLogin }) => {
                   <span className="user-type-label">{type.label}</span>
                   <span className="user-type-description">{type.description}</span>
                 </div>
-              </div>
+              </button>
             ))}
           </div>
           <div className="hint-text">Tip: Click a card to enter instantly. No password needed for demo.</div>
