@@ -14,6 +14,7 @@ import FraudReportingSystem from '../FraudReporting/FraudReportingSystem';
 import AccountManagement from '../AccountManagement/AccountManagement';
 import ActiveInvestigations from '../Investigations/ActiveInvestigations';
 import TeamDeployments from '../Deployments/TeamDeployments';
+import { buildHourlyPredictions } from '../../utils/predictions';
 import './Dashboard.css';
 
 const MainDashboard = ({ user, onLogout }) => {
@@ -74,12 +75,7 @@ const MainDashboard = ({ user, onLogout }) => {
         { location: 'Koramangala, Bangalore', risk: 0.81, predicted_amount: 680000, confidence: 0.85 },
         { location: 'Park Street, Kolkata', risk: 0.78, predicted_amount: 590000, confidence: 0.82 }
       ],
-      time_predictions: Array.from({ length: 24 }, (_, h) => ({
-        hour: h,
-        risk_level: 0.3 + 0.4 * Math.sin((h - 6) * Math.PI / 12),
-        predicted_incidents: Math.floor(5 + 10 * Math.sin((h - 6) * Math.PI / 12)),
-        confidence: 0.7 + 0.2 * Math.random()
-      })),
+      time_predictions: buildHourlyPredictions(),
       bank_analysis: {
         'SBI': { total_atms: 12, high_risk: 3, predicted_loss: 450000 },
         'HDFC': { total_atms: 8, high_risk: 2, predicted_loss: 320000 },
