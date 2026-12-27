@@ -24,6 +24,8 @@ def parse_cors_origins(value):
             raise ValueError("CORS wildcard cannot be combined with explicit origins")
         return origins, False
     for origin in origins:
+        if any(ord(character) <= 32 or ord(character) == 127 for character in origin):
+            raise ValueError("CORS origins cannot contain whitespace or control characters")
         parsed = urlparse(origin)
         if (
             parsed.scheme not in {"http", "https"}

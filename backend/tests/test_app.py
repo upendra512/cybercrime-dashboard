@@ -149,6 +149,8 @@ class RiskScoringTests(unittest.TestCase):
             "https://example.test?tenant=one",
             "https://example.test#fragment",
             "https://user:secret@example.test",
+            "https://example.test\n.evil.test",
+            "https://exa\tmple.test",
         ):
             with self.assertRaises(ValueError):
                 parse_cors_origins(value)
