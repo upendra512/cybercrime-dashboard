@@ -1,4 +1,5 @@
 import unittest
+from datetime import datetime, timezone
 from unittest.mock import patch
 
 import pandas as pd
@@ -29,6 +30,12 @@ class RiskScoringTests(unittest.TestCase):
         frame = load_data(n_atms=3)
         self.assertEqual(frame["last_updated"].nunique(), 1)
         self.assertTrue(frame.loc[0, "last_updated"].endswith("+00:00"))
+
+    def test_synthetic_timestamp_can_be_fixed_for_full_reproducibility(self):
+        timestamp = datetime(2026, 12, 27, 4, 0, tzinfo=timezone.utc)
+        first = load_data(n_atms=3, seed=7, generated_at=timestamp)
+        second = load_data(n_atms=3, seed=7, generated_at=timestamp)
+        pd.testing.assert_frame_equal(first, second)
 
     def test_generated_alerts_have_valid_scores_and_labels(self):
         scored = add_risk_scores(load_data())

@@ -60,7 +60,7 @@ def api_info():
 def health_check():
     return {"status": "healthy"}
 
-def load_data(n_atms=5, seed=42):
+def load_data(n_atms=5, seed=42, generated_at=None):
     # Generate synthetic data
     if isinstance(n_atms, bool) or not isinstance(n_atms, int) or not 1 <= n_atms <= 10_000:
         raise ValueError("n_atms must be an integer between 1 and 10000")
@@ -69,7 +69,7 @@ def load_data(n_atms=5, seed=42):
     rng = np.random.default_rng(seed)
     data = []
     banks = ["SBI", "HDFC", "ICICI", "Axis", "PNB"]
-    generated_at = datetime.now(timezone.utc).isoformat()
+    generated_at = (generated_at or datetime.now(timezone.utc)).isoformat()
     for i in range(n_atms):
         data.append({
             "atm_id": f"ATM{i+1:03d}",
