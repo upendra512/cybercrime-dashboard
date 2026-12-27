@@ -37,6 +37,11 @@ class RiskScoringTests(unittest.TestCase):
         second = load_data(n_atms=3, seed=7, generated_at=timestamp)
         pd.testing.assert_frame_equal(first, second)
 
+    def test_synthetic_timestamp_must_be_timezone_aware(self):
+        for value in ("2026-12-27", datetime(2026, 12, 27, 4, 0)):
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "timezone-aware"):
+                load_data(generated_at=value)
+
     def test_generated_alerts_have_valid_scores_and_labels(self):
         scored = add_risk_scores(load_data())
 
