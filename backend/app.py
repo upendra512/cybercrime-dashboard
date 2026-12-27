@@ -14,7 +14,9 @@ load_dotenv()
 app = FastAPI()
 
 def parse_cors_origins(value):
-    origins = [origin.strip().rstrip("/") for origin in value.split(",") if origin.strip()]
+    origins = list(dict.fromkeys(
+        origin.strip().rstrip("/") for origin in value.split(",") if origin.strip()
+    ))
     if not origins:
         return ["http://localhost:3000"], True
     if "*" in origins:

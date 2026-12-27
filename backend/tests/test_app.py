@@ -138,6 +138,10 @@ class RiskScoringTests(unittest.TestCase):
             (["https://dashboard.example", "http://localhost:3000"], True),
         )
         self.assertEqual(parse_cors_origins("*"), (["*"], False))
+        self.assertEqual(
+            parse_cors_origins("https://dashboard.example,https://dashboard.example/"),
+            (["https://dashboard.example"], True),
+        )
         for value in (
             "*,https://dashboard.example",
             "file:///tmp/app",
